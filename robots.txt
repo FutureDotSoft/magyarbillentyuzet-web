@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://magyarbillentyuzet.hu/sitemap.xml
