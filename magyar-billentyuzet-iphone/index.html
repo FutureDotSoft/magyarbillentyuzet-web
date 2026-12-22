@@ -34,10 +34,53 @@
 </script>
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="brand" href="https://magyarbillentyuzet.hu/"><img src="../icon.png" alt="">Magyar Billentyűzet</a>
-  <a href="https://apps.apple.com/hu/app/id6808883040">App Store</a>
+<style>
+  html { scroll-padding-top:76px; }
+  .bar { position:sticky; top:0; z-index:10; background:#032c42; color:#fbf1dd; }
+  .bar-in { max-width:1040px; margin:0 auto; padding:10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); display:flex; align-items:center; gap:22px; }
+  .bar a { color:inherit; text-decoration:none; }
+  .bar .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:700; margin-right:auto; white-space:nowrap; }
+  .bar .brand img { width:36px; height:36px; border-radius:9px; }
+  .bar nav { display:flex; gap:20px; font-size:16px; }
+  .bar nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .bar a.dl { background:#ffc83d; color:#0a2f43; font-size:16px; font-weight:700; line-height:1; padding:14px 18px; border-radius:12px; white-space:nowrap; }
+  .bar a.dl:hover { background:#ffd76e; }
+  .burger { display:none; width:44px; height:44px; padding:0; border:0; border-radius:10px; background:none; color:inherit; cursor:pointer; }
+  .burger svg { display:block; margin:auto; }
+  .bar a:focus-visible, .burger:focus-visible { outline:3px solid #ffc83d; outline-offset:3px; border-radius:10px; }
+  .bar a.dl:focus-visible { outline-color:#fbf1dd; }
+  @media (max-width:900px) {
+    .bar-in { gap:8px; padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right)); }
+    .bar .brand { font-size:15px; gap:8px; }
+    .bar a.dl { font-size:15px; padding:14px; }
+    .js .burger { display:block; }
+    .bar nav { order:4; }
+    .js .bar nav { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:#032c42; padding:4px 16px 14px; box-shadow:0 14px 24px rgba(0,0,0,.35); }
+    .js .bar.open nav { display:flex; }
+    .bar nav a { padding:14px 4px; font-size:18px; border-top:1px solid rgba(251,241,221,.16); }
+    html:not(.js) .bar-in { flex-wrap:wrap; }
+  }
+  @media (max-width:350px) { .bar .brand span { display:none; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="https://magyarbillentyuzet.hu/" aria-label="Magyar Billentyűzet, főoldal"><img src="../icon.png" alt=""><span>Magyar Billentyűzet</span></a>
+  <nav id="menu" aria-label="Főmenü"><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="https://magyarbillentyuzet.hu/#velemenyek">Vélemények</a><a href="https://magyarbillentyuzet.hu/#arak">Árak</a><a href="https://magyarbillentyuzet.hu/#gyik">Kérdések</a><a href="https://magyarbillentyuzet.hu/support/">Segítség</a></nav>
+  <a class="dl" href="https://apps.apple.com/hu/app/id6808883040" aria-label="Letöltés az App Store-ból">Letöltés</a>
+  <button class="burger" type="button" aria-label="Menü" aria-controls="menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 </div></header>
+<script>
+  (function () {
+    var bar = document.querySelector('.bar'), burger = bar.querySelector('.burger');
+    function open(on) { bar.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); }
+    burger.addEventListener('click', function () { open(!bar.classList.contains('open')); });
+    bar.querySelector('nav').addEventListener('click', function () { open(false); });
+    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); burger.focus(); }
+    });
+  })();
+</script>
 
 <main class="wrap">
 <h1>iPhone gyári billentyűzet vagy Magyar Billentyűzet?</h1>
