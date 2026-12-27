@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Suomi-näppäimistö</title>
+<link rel="icon" type="image/png" href="../icon.png">
+<style>
+/* Shown by Safari inside the app, for the clipboard history's guide (DONTESEK 288). */
+:root { --bg:#fbf4e4; --card:#fffdf8; --fg:#0a2f43; --muted:#4d6672; --line:#e3d8bf; --yellow:#ffc83d; }
+@media (prefers-color-scheme: dark) { :root { --bg:#061c29; --card:#0b2a3b; --fg:#f2ead9; --muted:#a9bcc6; --line:#1d4356; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); text-align:center;
+       font:18px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; }
+main { max-width:420px; margin:0 auto; padding:max(12vh, 32px) 24px 32px; }
+img { width:72px; height:72px; border-radius:17px; }
+blockquote { margin:24px 0; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:18px;
+             font-size:21px; font-weight:600; }
+button { font:inherit; font-size:19px; font-weight:700; width:100%; min-height:56px; border:0; border-radius:16px;
+         background:var(--yellow); color:#0a2f43; }
+button:active { opacity:.75; }
+button:focus-visible { outline:3px solid var(--fg); outline-offset:3px; }
+p { color:var(--muted); font-size:16px; margin:18px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<img src="../icon.png" alt="">
+<blockquote id="sample">Tämä on leikepöytäni ensimmäinen teksti.</blockquote>
+<button id="copy" type="button">Kopioi</button>
+<p id="note" role="status">Napauta painiketta, niin palaat sovellukseen.</p>
+</main>
+<script>
+document.getElementById("copy").addEventListener("click", async (event) => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("sample").textContent);
+    event.target.textContent = "Kopioitu";
+  } catch {
+    document.getElementById("note").textContent = "Ei onnistunut. Paina tekstiä pitkään ja kopioi se siitä.";
+  }
+});
+</script>
+</body>
+</html>
